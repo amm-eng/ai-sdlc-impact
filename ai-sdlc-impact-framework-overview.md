@@ -27,7 +27,7 @@ It does not mean the lifecycle for building AI or ML models.
 | Layer | Question it answers | Evidence to use |
 |---|---|---|
 | **1. Study frame** | What changed, for whom, and compared with what? | Intervention definition, task class, population, baseline/comparator, observation window, success hypothesis, decision owner. |
-| **2. Exposure and mechanisms** | Did the intended AI use occur, and where does work flow or stall? | Effective AI use by task category/mode/autonomy, complexity-adjusted throughput, review capacity (time to first review and review turnaround), CI queues, batch size, test feedback, context readiness, developer friction. |
+| **2. Exposure and mechanisms** | Did the intended AI use occur, and where does work flow or stall? | Effective AI use by task category/mode/autonomy, complexity-adjusted throughput, review capacity (time to first review and time spent in code review), CI queues, batch size, test feedback, developer friction; optional agent first-pass success and unplanned human intervention. |
 | **3. Primary outcomes** | Did valuable delivery improve? | Lead time for a defined change class, verified feature velocity, flow efficiency, capacity conversion, product/customer outcome, onboarding, developer effectiveness. |
 | **4. Guardrails** | Was the outcome achieved safely and sustainably? | Reliability and recovery, SLOs, code/change health, security/privacy, compliance/provenance, human sustainability, economic safety. |
 | **5. Decision** | What should happen next? | Pre-agreed thresholds applied without allowing a speed gain to offset a material safety or human-cost regression. |
@@ -67,12 +67,12 @@ This is the minimum metric set for a typical AI-assisted delivery case, summariz
 
 | Area | Minimum measures |
 |---|---|
-| **Value and flow** | One primary value outcome (verified feature/initiative velocity or scoped lead time), complexity-adjusted throughput, P50/P75 lead time plus P85/P90 tail visibility, time to first review (P50/P75), review turnaround, and CI queue time. |
-| **Capacity and people** | Reclaimed-capacity allocation or innovation ratio, plus a short ease-of-delivery / valuable-work / friction pulse. |
-| **Reliability and change health** | Change failure rate, recovery or rollback, relevant SLO/error-budget state, batch size, rework/revert/escaped-defect rate, and change confidence. |
+| **Value and flow** | One primary value outcome (verified feature/initiative velocity or scoped lead time), complexity-adjusted throughput, P50/P75 lead time plus P85/P90 tail visibility, time to first review (P50/P75), time spent in code review, and CI queue time. |
+| **Capacity and people** | Reclaimed-capacity allocation or percentage of time spent on new capabilities, plus a short ease-of-delivery / valuable-work / friction pulse. |
+| **Reliability and change health** | Change failure rate, recovery or rollback, relevant SLO/error-budget state, batch size, rework/revert/escaped-defect rate, and change confidence score. |
 | **Security and governance** | Security/privacy policy events and required approvals, traceability, and provenance. |
 | **Economics** | Incremental AI cost and cost per verified accepted task, release, or customer outcome. |
-| **Exposure and diagnosis** | AI use by task category/mode/autonomy, test-feedback health, and—when agents are involved—context freshness/ownership, escalation rate, and token/tool cost. |
+| **Exposure and diagnosis** | AI use by task category/mode/autonomy and test-feedback health. For agents, add first-pass verified success rate or unplanned human intervention rate only when needed to explain results; reuse the economics and security measures above. |
 
 ## Outcome-driven focus areas
 
@@ -80,15 +80,15 @@ Keep the minimum metric set as the baseline for every focus area. Select one pri
 
 | Focus area | Possible primary outcome | Additional metrics, when the hypothesis requires them |
 |---|---|---|
-| **DevEx outcomes** | Developer satisfaction, focus time (deep work), or perceived ease of delivery. | A specific DX driver, such as debugging or documentation friction; valuable-work feedback. |
-| **Product delivery outcomes** | Lead time for a defined change class, verified feature/initiative velocity, or innovation ratio. | Verified task completion rate; deployment frequency for release-flow studies; onboarding time for onboarding studies. |
+| **DevEx outcomes** | Developer satisfaction, focus time (deep work), or ease of delivery. | A specific DX driver, such as debugging or documentation friction; valuable-work feedback. |
+| **Product delivery outcomes** | Lead time for a defined change class, verified feature/initiative velocity, or percentage of time spent on new capabilities. | Verified task completion rate; deployment frequency for release-flow studies; onboarding time for onboarding studies. |
 | **Product quality outcomes** | Change failure rate, code maintainability, or a specifically defined code-quality measure. | Escaped-defect or corrective rework/reopening rate; automated test and blocking-check coverage for verification studies. |
 
 Choose one primary metric from the relevant row; the listed candidates are alternatives, not a requirement to collect them all. Apply these interpretation rules:
 
 - **Developer satisfaction and DXI are distinct.** Satisfaction measures developer sentiment; DXI is an instrument-defined index of developer experience. An existing DXI may be selected as a separate primary metric, using its provider's definition. Do not relabel it as satisfaction.
 - **Focus time means time spent in concentrated, uninterrupted work.** Use a consistent survey estimate or sampled diary, define what qualifies as a focus block, and report it as estimated deep-work time. It does not establish time saved by AI or valuable output on its own.
-- **Innovation ratio measures capacity allocation.** A higher share of engineering time spent on new capabilities can support a capacity-conversion hypothesis, but does not establish faster delivery or greater customer value. Retain the baseline delivery and maintenance guardrails.
+- **Percentage of time spent on new capabilities measures capacity allocation.** A higher share of engineering time spent on new capabilities can support a capacity-conversion hypothesis, but does not establish faster delivery or greater customer value. Retain the baseline delivery and maintenance guardrails.
 - **Task completion rate requires verified acceptance.** Use a fixed eligible task cohort and equal follow-up windows; record unfinished, failed, and cancelled tasks explicitly. A tracker status or agent completion claim alone is insufficient.
 - **Code quality must name the attribute and measure.** Code maintainability is one quality attribute. A maintainability or quality survey measures perception; a static-analysis measure covers the configured property. Neither establishes overall product quality. Pair it with the baseline defect and reliability evidence.
 - **Change failure rate needs enough observed changes.** Report failed/total changes and compare similar risk classes over consistent follow-up windows. Zero failures in a small sample does not establish improved quality.
@@ -100,8 +100,8 @@ Use these baseline metrics to check for costs transferred to another part of del
 | Focus area | Guardrail metrics to emphasise | What they protect |
 |---|---|---|
 | **DevEx outcomes** | Scoped lead time (P50/P75); escaped-defect or corrective rework/reopening rate; work-intensity feedback. | An easier developer experience should not conceal slower delivery, poorer output, or increased workload. |
-| **Product delivery outcomes** | Change failure rate; escaped-defect or corrective rework/reopening rate; work-intensity and change-confidence feedback. | Faster delivery or greater allocation to innovation should not create failures, deferred corrective work, or unsustainable verification pressure. |
-| **Product quality outcomes** | Scoped lead time (P50/P75); perceived ease of delivery; work-intensity feedback. | Quality improvements should not rely on unacceptable delivery delays, friction, or workload. |
+| **Product delivery outcomes** | Change failure rate; escaped-defect or corrective rework/reopening rate; work-intensity feedback and change confidence score. | Faster delivery or greater allocation to innovation should not create failures, deferred corrective work, or unsustainable verification pressure. |
+| **Product quality outcomes** | Scoped lead time (P50/P75); ease of delivery; work-intensity feedback. | Quality improvements should not rely on unacceptable delivery delays, friction, or workload. |
 
 **Shared across all focus areas:** security/privacy events and required approval coverage; relevant SLO/error-budget state and recovery/rollback evidence for production-impacting work; incremental AI cost and cost per verified outcome. Apply existing obligations and service objectives, and agree economic tolerances for the assessment.
 

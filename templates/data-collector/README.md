@@ -63,7 +63,7 @@ Keep all periods in one CSV. **One row = one metric × period × phase × cohort
 | `period_start`, `period_end` | Measurement window, inclusive. Normally Monday–Sunday for weekly data; retain actual survey/follow-up windows. |
 | `phase` | `baseline`, `adaptation`, or `intervention`. |
 | `cohort` | Group name defined in the plan. |
-| `metric` | Stable metric name; separate statistics, e.g. `lead_time_p50` and `lead_time_p75`. |
+| `metric` | Use the metric reference's names consistently. Give statistics stable identifiers, e.g. `lead_time_p50` or `time_spent_in_code_review_p50` for active review effort. |
 | `value` | Numeric result. Blank = unavailable/undefined; explain in `notes`. Measured zero = `0`. |
 | `unit` | Consistent unit per metric, e.g. `hours`, `count`, `percent`, `EUR`. |
 | `sample_count` | Observations used: measured tasks, valid survey-item responses, or eligible denominator for a count-based proportion. Blank if unknown/inapplicable. |

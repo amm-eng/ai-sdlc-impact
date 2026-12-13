@@ -14,7 +14,7 @@ Use one copy of this template for one defined AI-enabled use case. Complete it b
 | Assessment name |  |
 | Assessment mode | Exploratory or outcome-driven. |
 | Outcome focus area | Outcome-driven: DevEx, product delivery, or product quality. |
-| Primary outcome metric | Outcome-driven: choose one metric from the focus-area guidance and specify its instrument, unit, and definition. Distinguish satisfaction from DXI, estimated focus time from time saved, and a named code-quality attribute from overall quality. |
+| Primary outcome metric | Outcome-driven: choose one metric from the focus-area guidance and specify its instrument, unit, and definition. Distinguish satisfaction from Developer Experience Index (DXI), estimated focus time from time saved, and a named code-quality attribute from overall quality. |
 | Decision to support | Exploratory: what should be investigated next? Outcome-driven: scale, adjust, constrain, stop, or another defined decision. |
 | Decision owner |  |
 | Team, service, and workflow |  |
