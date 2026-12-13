@@ -6,7 +6,7 @@ It is intended for team-, service-, and initiative-level decisions. It helps fra
 
 ## Documents
 
-- [Framework overview](ai-sdlc-impact-framework-overview.md) — the evaluation model, minimum metric set, decision rules, and reporting template.
+- [Framework overview](ai-sdlc-impact-framework-overview.md) — the evaluation model, minimum metric set, decision rules, and reporting guidance.
 - [Metric reference](ai-sdlc-metric-reference.md) — definitions, units, calculation guidance, and collection approaches for the measures used by the framework.
 - [Assessment starter kit](templates/ai-sdlc-impact-assessment-starter-kit.md) — the assessment plan and reporting template.
 - [Data collector](templates/data-collector/README.md) — a simple CSV format, examples, and guidance for collecting and reviewing measurements.

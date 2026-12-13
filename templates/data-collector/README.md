@@ -100,7 +100,7 @@ Its result is **80% favorable** (8/10 valid responses), with **83.3% survey resp
 1. **Collect at the agreed cadence.** Operational events continuously or imports daily; developer pulses typically every 2–4 weeks.
 2. **Record each measurement.** Fill `collected_on`, source, and relevant notes. Record a source extraction date if it differs from collection. Add surveys only for their actual window; show the dated result in later reports without duplicating observations.
 3. **Review weekly.** Check coverage, unfinished work, work-mix changes, and guardrails. Act immediately on serious breaches.
-4. **Decide at the planned checkpoint.** Complete the starter kit's reporting record, including thresholds, uncertainty, limitations, and the scale/adjust/stop or insufficient-evidence decision. Save the log used for that decision.
+4. **Decide at the planned checkpoint.** Populate the starter kit's [reporting record](../ai-sdlc-impact-assessment-starter-kit.md#5-reporting-record) from the CSV, including guardrail results, uncertainty, limitations, and the scale/adjust/stop or insufficient-evidence decision. Save the log used for that decision.
 
 Keep one current row per metric/period/phase/cohort. Recollection or recalculation updates `collected_on`; note the previous date and reason, and retain supporting exports. Clerical corrections keep the original collection date and add a correction date/reason in `notes`.
 

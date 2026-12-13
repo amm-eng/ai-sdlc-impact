@@ -97,14 +97,32 @@ Use the [recommended guardrails by focus area](../ai-sdlc-impact-framework-overv
 
 ## 5. Reporting record
 
-| Metric group | Baseline | Intervention | Comparator / adjusted delta | Guardrail status | Interpretation |
-|---|---:|---:|---:|---|---|
-| AI exposure and task mix |  |  |  | Informational |  |
-| Primary outcome / candidate signals |  |  |  | Required for outcome-driven; diagnostic for exploratory |  |
-| Flow outcome |  |  |  | Required |  |
-| Reliability and change health |  |  |  | Hard gate |  |
-| Security and governance |  |  |  | Hard gate |  |
-| Developer experience and economics |  |  |  | Required |  |
+Populate this report from `observations.csv` using the [data collector's aggregation guidance](data-collector/README.md#collect-and-review) and this plan's definitions and decision rules. Include the minimum measures and selected additions.
+
+| Comparison side | Cohort | Phase | Measurement dates |
+|---|---|---|---|
+| Reference |  |  |  |
+| Assessed |  |  |  |
+
+- **Over time:** reference = baseline; assessed = intervention, for the same cohort.
+- **Concurrent:** reference = comparison cohort; assessed = intervention cohort, with matching periods and the shared study phase.
+
+Record any metric-specific measurement window that differs from the dates above alongside its value.
+
+Add rows within each area for every selected metric. Report each metric once; identify its primary-outcome or candidate-signal role in the interpretation.
+
+| Area | Metric (unit) | Reference value | Assessed value | Difference (method) | Guardrail result | Interpretation |
+|---|---|---:|---:|---:|---|---|
+| Value and flow |  |  |  |  |  |  |
+| Capacity and people |  |  |  |  |  |  |
+| Reliability and change health |  |  |  |  |  |  |
+| Security and governance |  |  |  |  |  |  |
+| Economics |  |  |  |  |  |  |
+| Exposure and diagnosis |  |  |  |  |  |  |
+
+**Difference:** label the observed difference as assessed − reference, with units; report rate differences in percentage points. For adjusted estimates, state the method and link supporting values. Leave unavailable or undefined differences blank and explain.
+
+**Guardrail result:** within tolerance, breached, or unknown against section 4's thresholds; use N/A for metrics without a guardrail role. Missing data or incomplete required follow-up is unknown.
 
 **Decision:**
 **Confidence and limitations:** Observation/follow-up dates, sample counts/denominators, primary-outcome uncertainty interval where reliable, missing data, unfinished work, work-mix differences, concurrent changes, and attribution limits.

@@ -130,16 +130,9 @@ If an outcome improves while a guardrail exceeds its tolerance, constrain the us
 
 ## Reporting template
 
-For each case, publish one concise before/after/comparator table:
+Use the starter kit's [reporting record](templates/ai-sdlc-impact-assessment-starter-kit.md#5-reporting-record) as the single reporting template. Populate it from the [data collector](templates/data-collector/README.md), using the assessment plan's definitions and decision rules. The collector stores observations; the report interprets them and records the decision.
 
-| Metric group | Baseline | Intervention period | Comparator / adjusted delta | Guardrail status | Interpretation |
-|---|---:|---:|---:|---|---|
-| AI exposure and task mix |  |  |  | Informational | Did the intended change actually occur? |
-| Primary value outcome |  |  |  | Required | Is there evidence of more valuable delivery? |
-| Flow and experience outcomes |  |  |  | Required | Did the system, not only code generation, improve? |
-| Reliability and code health |  |  |  | Hard gate | Was output delivered safely and sustainably? |
-| Security/compliance |  |  |  | Hard gate | Was risk acceptable? |
-| Cost and capacity conversion |  |  |  | Required for ROI | Did savings become value at acceptable cost? |
+Report each selected metric separately, identify the compared cohorts and dates, and distinguish observed differences from adjusted estimates. The template supports both the same cohort over time and different cohorts during the same period. Show actual guardrail results against agreed tolerances; missing evidence is unknown.
 
 Report confidence limits and caveats: sample size, missing data, work-mix changes, concurrent platform/process changes, and whether the evidence is observational rather than causal. Do not sum unlike measures into a synthetic “AI productivity score.”
 

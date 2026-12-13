@@ -128,7 +128,7 @@ Before comparing results, record the metric owner, operational definition/formul
 
 Use the [data collector](templates/data-collector/README.md#observation-format) to record measurements in CSV, including collection dates, measurement periods, cohorts, sample counts, survey participation counts/response rates, and sources. Keep metric definitions, exact survey questions, scales/scoring, and decision rules in the [assessment starter kit](templates/ai-sdlc-impact-assessment-starter-kit.md).
 
-Keep definitions versioned. If tooling, classification, or scoring changes, document the break and reprocess comparable periods where possible. Use the overview's reporting template to combine metric results with the comparison and guardrail decision.
+Keep definitions versioned. If tooling, classification, or scoring changes, document the break and reprocess comparable periods where possible. Use the starter kit's [reporting record](templates/ai-sdlc-impact-assessment-starter-kit.md#5-reporting-record) to combine metric results with the comparison and guardrail decision.
 
 ---
 
