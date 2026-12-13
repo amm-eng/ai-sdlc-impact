@@ -47,11 +47,23 @@ Both modes require a defined team, task class, intervention, observation window,
 2. **Choose a credible comparison.** Prefer a phased rollout or matched teams/workflows. If only before/after data is available, compare similar work in both periods—for example, low-risk API changes of comparable complexity in the same service. Avoid comparing routine maintenance before AI with complex feature development afterward. Record other changes that could explain the result, such as holidays or release freezes, incidents, team size or experience, roadmap priorities, and platform upgrades; adjust for them where possible and explain any remaining attribution limits.
 3. **Measure a compact, balanced scorecard.** For outcome-driven assessment, select one primary value outcome, one delivery/flow outcome, the required guardrails, and enough exposure/mechanism data to explain the result. For exploratory assessment, use candidate value or delivery signals, flow data, exposure, and guardrails to identify what should be tested next.
 4. **Segment and inspect distributions.** Compare like with like—feature, maintenance, incident, migration, risk, service, and task complexity. For duration, size, and other distribution-based metrics, report at least P50 (median) and P75 (75th percentile), with P85/P90 where additional tail visibility is needed. Report rates and proportions in their appropriate form.
-5. **Make an appropriate decision.** In outcome-driven assessment, apply the pre-agreed thresholds. In exploratory assessment, turn signals into a focused hypothesis or identify a constraint to address. Do not use a single weighted productivity score. A serious security, privacy, compliance, or reliability regression vetoes a positive productivity claim.
+5. **Make an appropriate decision.** In outcome-driven assessment, apply the pre-agreed thresholds at the planned decision checkpoint. In exploratory assessment, turn signals into a focused hypothesis or identify a constraint to address. Do not use a single weighted productivity score. A serious security, privacy, compliance, or reliability regression vetoes a positive productivity claim.
+
+### Observation and collection plan
+
+Agree the windows, collection cadence, and decision checkpoint before collecting intervention results. Record them in the [starter kit](templates/ai-sdlc-impact-assessment-starter-kit.md#3-evidence-plan).
+
+**Observation windows.** Use **4–6 weeks of baseline and 6–8 weeks of intervention observation** as a practical starting point, covering multiple delivery cycles. These are planning defaults proposed by this framework, not validated minimums or a guarantee of confidence. Comparable historical records can provide the baseline. Record rollout/adaptation separately and decide in advance when the main intervention window starts; keep guardrail monitoring active throughout. Extend observation for low task volume, infrequent releases, or delayed defects/customer outcomes. Give comparable cohorts the same follow-up time and record the final follow-up cutoff.
+
+**Collection and review cadence.** Capture operational events continuously where tooling supports it, or import existing records daily. Review weekly summaries of flow, exposure, reliability, and cost. Use a short developer pulse every **2–4 weeks**, including baseline measurement, with consistent questions and recall periods; follow an established instrument's cadence where applicable. Show measurement dates so older survey results are not presented as new weekly observations. Assess impact at pre-agreed checkpoints; act immediately on serious guardrail breaches.
+
+**Simple tracking method.** Use an existing dashboard or a spreadsheet to record the period, metric, value, sample count/denominator, source, and relevant notes. Keep definitions, eligible work classes, and calculations consistent across comparison periods. Retain supporting exports and document missing data, unfinished work, and changes in staffing, workload, or process. Link records only where the selected metric requires it—for example, task-to-production lead time. A dedicated data pipeline is optional. For a file-based option, use the [data collector](templates/data-collector/README.md).
+
+**When evidence is sufficient.** Calendar duration alone cannot establish confidence. For outcome-driven assessments, pre-agree the smallest improvement worth acting on; report sample counts and an appropriate uncertainty interval for the primary outcome. If uncertainty cannot be estimated reliably, state that limitation and keep the conclusion tentative. Sparse samples, wide uncertainty, or incomplete guardrail follow-up warrant an **insufficient-evidence** decision and a planned extension or improved comparison. Zero failures in a small sample do not demonstrate safety, and longer observation cannot repair a weak comparator.
 
 ## Minimum metric set
 
-This is the minimum metric set for a typical AI-assisted delivery case, summarized by area, and should be tracked every reporting period. For definitions, units, categories, and collection methods, see the [metric reference](ai-sdlc-metric-reference.md).
+This is the minimum metric set for a typical AI-assisted delivery case, summarized by area. Include it in each reporting period using the latest available measurements and their dates; collect each metric at its agreed cadence. For definitions, units, categories, and collection methods, see the [metric reference](ai-sdlc-metric-reference.md).
 
 | Area | Minimum measures |
 |---|---|
@@ -105,6 +117,7 @@ If an outcome improves while a guardrail exceeds its tolerance, constrain the us
 | Leading indicators improve, but the primary outcome is flat | **Diagnose before scaling.** Gains may be trapped in review, CI/CD, requirements, meetings, or maintenance. |
 | Speed or throughput improves while reliability, code health, security, or developer experience worsens | **Do not claim productivity.** Constrain scope/autonomy, improve verification/context/rollback, and retest. |
 | AI adoption or AI-authored-code share rises without verified outcome movement | **No impact established.** Treat this as enablement data, not ROI. |
+| Evidence is too sparse or uncertain, or required guardrail follow-up is incomplete | **Insufficient evidence.** Extend observation or improve the comparison before scaling. |
 | A material security, privacy, compliance, SLO, or reliability breach occurs | **Stop or roll back the affected use case** until safeguards and human review are corrected. |
 
 ## Interpretation principles

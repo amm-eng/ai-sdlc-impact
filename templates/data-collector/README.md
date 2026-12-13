@@ -1,0 +1,113 @@
+# AI SDLC assessment data collector
+
+Collect metrics manually from existing dashboards, exports, and surveys. Update the CSV in a spreadsheet or text editor.
+
+## Set up
+
+Use one folder per assessment:
+
+```text
+<assessment-name>/
+  assessment.md       # Completed starter kit and final report
+  observations.csv    # Measurements across all periods
+  sources/            # Optional supporting exports
+```
+
+1. Complete the [starter kit](../ai-sdlc-impact-assessment-starter-kit.md) as `assessment.md`. Define the use case, metrics, groups, windows, owners, collection cadence, guardrails, and decision checkpoint there.
+2. Copy the [blank CSV](observations.csv) into the folder. Keep the [fictional examples](observations-example.csv) separate from real data.
+3. Use existing report links or retain dated exports in `sources/`; see [export naming](sources/README.md).
+
+Keep completed assessments in the team's working location; this repository holds templates. When copying the starter kit outside the repository, replace its relative framework links with published links.
+
+## Comparison designs
+
+Record the chosen design in `assessment.md`.
+
+| Design | When to use | How to record |
+|---|---|---|
+| **Concurrent comparison**: different teams/workflows, same period | A comparison group with similar work, complexity, risk, and team conditions is available. AI interventions or exposure differ between groups. | Distinct `cohort` names, matching period dates, and the same study `phase`. |
+| **Comparison over time**: same team/workflow, different periods | Track a team's evolution or assess an AI-enabled change against its earlier workflow. Keep definitions and eligible work consistent; record other changes affecting results. | Same `cohort` name across periods. Use `baseline` and `intervention` for before/after assessment. |
+
+A **phased rollout combines both**: track each team's evolution and compare teams receiving the intervention with teams awaiting it during matching periods. Keep cohort names stable and record each team's rollout dates and actual AI exposure.
+
+Either design supports exploratory or outcome-driven assessment. Differences or trends alone do not establish AI causation; use the framework's comparison and evidence rules.
+
+## Cohort and phase
+
+**Cohort = which group?** Use on every row, even with one group. Define membership in `assessment.md` by team/service and work class/risk. For example, `api-low-risk` means Team A's low-risk API changes. Keep names and eligibility rules stable. Record intended AI use in the plan and actual exposure as a metric.
+
+**Phase = which assessment stage?** Use on every row:
+
+| Phase | When to use |
+|---|---|
+| `baseline` | Agreed pre-change window; the existing workflow may already use AI. |
+| `adaptation` | Optional rollout/learning window. Report separately and monitor guardrails. |
+| `intervention` | Planned assessment window after any adaptation. |
+
+Set phase dates in the plan. Assign phase from the measurement period; later collection does not change it. Split periods crossing a phase boundary.
+
+Phase labels the shared study window, including for a comparison group that has not received the intervention:
+
+| Cohort | Phase | Period | Workflow |
+|---|---|---|---|
+| `api-low-risk` | `intervention` | 2026-10-19 to 2026-10-25 | Team A, assessed AI assistance |
+| `api-low-risk-comparison` | `intervention` | 2026-10-19 to 2026-10-25 | Team B, existing workflow |
+
+## Observation format
+
+Keep all periods in one CSV. **One row = one metric × period × phase × cohort.**
+
+| Column | What to enter |
+|---|---|
+| `collected_on` | Required collection/calculation date, or attempted collection date if unavailable. |
+| `period_start`, `period_end` | Measurement window, inclusive. Normally Monday–Sunday for weekly data; retain actual survey/follow-up windows. |
+| `phase` | `baseline`, `adaptation`, or `intervention`. |
+| `cohort` | Group name defined in the plan. |
+| `metric` | Stable metric name; separate statistics, e.g. `lead_time_p50` and `lead_time_p75`. |
+| `value` | Numeric result. Blank = unavailable/undefined; explain in `notes`. Measured zero = `0`. |
+| `unit` | Consistent unit per metric, e.g. `hours`, `count`, `percent`, `EUR`. |
+| `sample_count` | Observations used: measured tasks, valid survey-item responses, or eligible denominator for a count-based proportion. Blank if unknown/inapplicable. |
+| `numerator` | Qualifying count for a count-based proportion; otherwise blank. |
+| `survey_respondent_count` | Unique people who responded to the survey in this cohort and round. Blank for non-survey metrics or unknown counts. |
+| `survey_invited_count` | Eligible people invited to that survey in this cohort and round. Blank for non-survey metrics or unknown counts. |
+| `survey_response_rate` | Percentage of invited people who responded. Blank for non-survey metrics or when undefined/unknown. See [survey records](#survey-records). |
+| `source` | Export path relative to the assessment folder, or report/dashboard link. Keep filters and calculation rules in the plan. |
+| `notes` | Missing data, unfinished work/age, follow-up completeness/cutoff, concurrent changes, or corrections. |
+
+Use `YYYY-MM-DD` dates in the agreed assessment timezone. `collected_on` is separate from the period measured. Use UTF-8 CSV with one header, decimal points, and quoted fields containing commas, quotes, or line breaks. Store `5` with unit `percent` for 5%; omit currency symbols from values. The CSV stores values, with no automatic calculations.
+
+For count-based proportions, `value = 100 × numerator / sample_count` when the denominator is positive. For ratios based on hours, capacity, or cost, retain source components and define the calculation in the plan; `sample_count` remains an observation count.
+
+## Survey records
+
+For each survey metric, complete the starter kit's **Survey definitions** table in `assessment.md`: exact question, response scale, scoring/missing-response rules, and recall period. Use the same metric name in the CSV; `cohort` and the measurement dates identify the group and round.
+
+Fill the three survey fields on each survey observation. `survey_response_rate = 100 × survey_respondent_count / survey_invited_count` when both counts are known and invited count is positive. Use one decimal place. Unknown counts or no invitations leave the rate blank with a reason in `notes`. A verified zero respondents with positive invitations gives a 0% response rate.
+
+`sample_count` counts valid responses used to score the item. It may be lower than survey respondent count when people skip an item. A favorable-response percentage and the survey response rate are different measures.
+
+The fictional CSV survey row uses this definition:
+
+- **Metric:** `ease_of_delivery_favorable`.
+- **Question:** “During the past two weeks, how easy was it to deliver software through the overall workflow?”
+- **Scale:** 1 = very difficult; 2 = difficult; 3 = neither easy nor difficult; 4 = easy; 5 = very easy.
+- **Scoring:** responses 4–5 are favorable; exclude missing/invalid item responses. Recall period: two weeks.
+
+Its result is **80% favorable** (8/10 valid responses), with **83.3% survey response rate** (10/12 invited). Copy the definition into the assessment plan when using the example.
+
+## Collect and review
+
+1. **Collect at the agreed cadence.** Operational events continuously or imports daily; developer pulses typically every 2–4 weeks.
+2. **Record each measurement.** Fill `collected_on`, source, and relevant notes. Record a source extraction date if it differs from collection. Add surveys only for their actual window; show the dated result in later reports without duplicating observations.
+3. **Review weekly.** Check coverage, unfinished work, work-mix changes, and guardrails. Act immediately on serious breaches.
+4. **Decide at the planned checkpoint.** Complete the starter kit's reporting record, including thresholds, uncertainty, limitations, and the scale/adjust/stop or insufficient-evidence decision. Save the log used for that decision.
+
+Keep one current row per metric/period/phase/cohort. Recollection or recalculation updates `collected_on`; note the previous date and reason, and retain supporting exports. Clerical corrections keep the original collection date and add a correction date/reason in `notes`.
+
+For assessment-wide results:
+
+- Calculate percentiles from underlying observations; do not average weekly percentiles.
+- Combine count-based proportions using total numerators/denominators only for compatible, non-overlapping cohorts.
+- Apply the metric's rules for unfinished/failed tasks. Report unfinished work alongside completed-task durations; incomplete follow-up leaves guardrails unknown.
+
+Use the [framework overview](../../ai-sdlc-impact-framework-overview.md#observation-and-collection-plan) for timing and decisions, and the [metric reference](../../ai-sdlc-metric-reference.md) for definitions.
