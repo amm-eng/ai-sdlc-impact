@@ -1,5 +1,15 @@
 # AI SDLC Impact Framework
 
+<details open>
+<summary><strong>On this page</strong></summary>
+
+- [Documents](#documents)
+- [What this is](#what-this-is)
+- [What this is not](#what-this-is-not)
+- [Sources and licence](#sources-and-licence)
+
+</details>
+
 A practical guide for assessing whether AI-enabled software delivery is creating meaningful value while preserving quality, reliability, security, developer experience, and sound economics.
 
 It is intended for team-, service-, and initiative-level decisions. It helps frame an AI intervention, select comparable measures, interpret outcomes alongside guardrails, and decide whether to scale, adjust, or stop a use case.

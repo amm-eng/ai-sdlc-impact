@@ -1,5 +1,16 @@
 # AI SDLC Impact Assessment Starter Kit
 
+<details open>
+<summary><strong>On this page</strong></summary>
+
+- [1. Assessment frame](#1-assessment-frame)
+- [2. Comparison](#2-comparison)
+- [3. Evidence plan](#3-evidence-plan)
+- [4. Guardrails and decision rules](#4-guardrails-and-decision-rules)
+- [5. Reporting record](#5-reporting-record)
+
+</details>
+
 Use one copy of this template for one defined AI-enabled use case. Complete it before the assessment begins; keep unknown fields explicit rather than filling them with estimates.
 
 | Mode | Use it when | Output |
@@ -40,23 +51,30 @@ Use one copy of this template for one defined AI-enabled use case. Complete it b
 
 ## 3. Evidence plan
 
-Use the overview's [minimum metric set](../ai-sdlc-impact-framework-overview.md#minimum-metric-set) as the baseline. For outcome-driven assessment, select one primary outcome and use the [focus-area guidance](../ai-sdlc-impact-framework-overview.md#outcome-driven-focus-areas) to identify guardrails and any additional metrics needed for the hypothesis. For exploratory assessment, use candidate value or delivery signals without a pre-defined primary hypothesis.
+Use the overview's [12-metric core](../ai-sdlc-impact-framework-overview.md#minimum-metric-set), with two named metrics per area, as the baseline. For outcome-driven assessment, select one primary outcome; reuse a core metric when it fits. Use the [additional-metric rationale](../ai-sdlc-impact-framework-overview.md#additional-metrics-selection-and-rationale) to distinguish required obligations from optional diagnostics. For exploratory assessment, identify candidate outcomes and constraints from the core.
+
+**Distinct metrics planned:** ___ = 12 − N/A core metrics + distinct additions; **core metrics marked N/A:** ___, with workflow reasons. Count each metric once; percentiles and cohort breakdowns do not add metrics. Missing data is unknown, not N/A. Agree any substitutions before comparing results.
 
 Use the overview's [observation and collection plan](../ai-sdlc-impact-framework-overview.md#observation-and-collection-plan). Capture operational events continuously or import existing records daily; review summaries weekly. Collect a short developer pulse every 2–4 weeks, including baseline measurement, or follow the established instrument's cadence. Keep questions and recall periods consistent.
 
-Record the baseline measures and any additions below, using one metric per row and repeating rows as needed. Distinguish collection frequency from review frequency.
+Complete the core rows and add one row per selected addition. Fill selection/applicability as core, conditionally required, or optional; record N/A with its reason where appropriate. Distinguish collection frequency from review frequency.
 
-| Role | Metric and operational definition | Source | Owner | Collection cadence | Review cadence |
-|---|---|---|---|---|---|
-| Primary outcome / candidate signal |  |  |  |  |  |
-| Flow outcome |  |  |  |  |  |
-| AI exposure |  |  |  |  |  |
-| Reliability / change-health guardrail |  |  |  |  |  |
-| Security / governance guardrail |  |  |  |  |  |
-| Developer-experience guardrail |  |  |  |  |  |
-| Economic measure |  |  |  |  |  |
+| Area | Metric and operational definition | Selection / applicability | Source | Owner | Collection cadence | Review cadence |
+|---|---|---|---|---|---|---|
+| Value and flow | Lead time for a defined change class | Core |  |  |  |  |
+| Value and flow | Deployment frequency | Core |  |  |  |  |
+| Capacity and people | Percentage of time spent on new capabilities (innovation ratio) | Core |  |  |  |  |
+| Capacity and people | Work intensity | Core |  |  |  |  |
+| Reliability and change health | Change failure rate | Core |  |  |  |  |
+| Reliability and change health | Escaped defects | Core |  |  |  |  |
+| Security and governance | Security and privacy events | Core |  |  |  |  |
+| Security and governance | Required approval coverage | Core |  |  |  |  |
+| Economics | Incremental AI cost | Core |  |  |  |  |
+| Economics | Cost per verified outcome | Core |  |  |  |  |
+| Exposure and diagnosis | AI effective exposure | Core |  |  |  |  |
+| Exposure and diagnosis | CI/test feedback time | Core |  |  |  |  |
 
-For each selected metric, record its unit, numerator and denominator where relevant, time convention, exclusions, treatment of unfinished work, and known missing data. Use the [metric reference](../ai-sdlc-metric-reference.md) for collection guidance.
+For each selected metric, record its operational definition, unit, numerator and denominator where relevant, time convention, exclusions, treatment of unfinished work, and known missing data. For additions, state the trigger and decision it supports. Use the [metric reference](../ai-sdlc-metric-reference.md) for collection guidance.
 
 **Survey definitions:** Complete one row per selected survey metric, using the same metric name as the collection log. Keep wording and scoring consistent; record any definition changes before comparing periods.
 
@@ -97,7 +115,7 @@ Use the [recommended guardrails by focus area](../ai-sdlc-impact-framework-overv
 
 ## 5. Reporting record
 
-Populate this report from `observations.csv` using the [data collector's aggregation guidance](data-collector/README.md#collect-and-review) and this plan's definitions and decision rules. Include the minimum measures and selected additions.
+Populate this report from `observations.csv` using the [data collector's aggregation guidance](data-collector/README.md#collect-and-review) and this plan's definitions and decision rules. Complete the 12 core rows, showing N/A reasons or unknown results where needed, and add the selected additional metrics.
 
 | Comparison side | Cohort | Phase | Measurement dates |
 |---|---|---|---|
@@ -109,16 +127,22 @@ Populate this report from `observations.csv` using the [data collector's aggrega
 
 Record any metric-specific measurement window that differs from the dates above alongside its value.
 
-Add rows within each area for every selected metric. Report each metric once; identify its primary-outcome or candidate-signal role in the interpretation.
+Add rows within the relevant area for each selected addition. Report each metric once; identify its primary-outcome or candidate-signal role in the interpretation.
 
 | Area | Metric (unit) | Reference value | Assessed value | Difference (method) | Guardrail result | Interpretation |
 |---|---|---:|---:|---:|---|---|
-| Value and flow |  |  |  |  |  |  |
-| Capacity and people |  |  |  |  |  |  |
-| Reliability and change health |  |  |  |  |  |  |
-| Security and governance |  |  |  |  |  |  |
-| Economics |  |  |  |  |  |  |
-| Exposure and diagnosis |  |  |  |  |  |  |
+| Value and flow | Lead time for a defined change class (hours/days) |  |  |  |  |  |
+| Value and flow | Deployment frequency (deployments/service/period) |  |  |  |  |  |
+| Capacity and people | Percentage of time spent on new capabilities (innovation ratio) (%) |  |  |  |  |  |
+| Capacity and people | Work intensity (survey score/% favorable) |  |  |  |  |  |
+| Reliability and change health | Change failure rate (%) |  |  |  |  |  |
+| Reliability and change health | Escaped defects (count/rate; severity) |  |  |  |  |  |
+| Security and governance | Security and privacy events (count; type/severity) |  |  |  |  |  |
+| Security and governance | Required approval coverage (%) |  |  |  |  |  |
+| Economics | Incremental AI cost (currency/period) |  |  |  |  |  |
+| Economics | Cost per verified outcome (currency/outcome) |  |  |  |  |  |
+| Exposure and diagnosis | AI effective exposure (%) |  |  |  |  |  |
+| Exposure and diagnosis | CI/test feedback time (minutes) |  |  |  |  |  |
 
 **Difference:** label the observed difference as assessed − reference, with units; report rate differences in percentage points. For adjusted estimates, state the method and link supporting values. Leave unavailable or undefined differences blank and explain.
 

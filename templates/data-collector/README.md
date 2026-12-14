@@ -1,5 +1,17 @@
 # AI SDLC assessment data collector
 
+<details open>
+<summary><strong>On this page</strong></summary>
+
+- [Set up](#set-up)
+- [Comparison designs](#comparison-designs)
+- [Cohort and phase](#cohort-and-phase)
+- [Observation format](#observation-format)
+- [Survey records](#survey-records)
+- [Collect and review](#collect-and-review)
+
+</details>
+
 Collect metrics manually from existing dashboards, exports, and surveys. Update the CSV in a spreadsheet or text editor.
 
 ## Set up
