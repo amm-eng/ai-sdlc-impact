@@ -27,6 +27,8 @@ This is an opinionated guideline for moving AI impact assessment forward. It bri
 
 It offers one possible path: evaluate meaningful delivery or value outcomes, use exposure and flow data to understand mechanisms, and treat reliability, security, governance, developer experience, and economics as guardrails rather than trade-offs against speed.
 
+Start with the [minimum set per area](ai-sdlc-impact-framework-overview.md#minimum-metric-set): 11 core metrics, with one to three per area selected for distinct decision value. Identify who benefits and how the benefit will be demonstrated. Delivery, developer experience, quality/operational, and customer improvements can have value without financial conversion.
+
 ## What this is not
 
 This is not a claim to a new framework, a definitive research result, or an extensively validated methodology. It should not be treated as a universal benchmark, an individual-developer productivity score, or evidence that AI created an outcome without a credible comparison.
@@ -35,4 +37,14 @@ Adapt the measures, definitions, thresholds, and comparison approach to the deli
 
 ## Sources and licence
 
-The framework documents link to the published sources that informed them. This repository is available under the [MIT License](LICENSE).
+The framework draws on these sources:
+
+- [DORA — ROI of AI-assisted Software Development (2026)](https://dora.dev/ai/roi/report/), version 2026.1. Informs value realization, verification burden, and customer impact; its illustrative ROI assumptions are not assessment benchmarks.
+- [DORA — State of AI-assisted Software Development (2025)](https://dora.dev/research/2025/dora-report/).
+- [DORA — Impact of Generative AI in Software Development (2025)](https://dora.dev/ai/gen-ai-report/).
+- [DORA — Software delivery performance metrics](https://dora.dev/guides/dora-metrics/).
+- [DX — State of AI Impact in Engineering: Q2 Report (2026)](https://getdx.com/report/state-of-ai-impact-in-engineering-q2-report/).
+- [DX — State of AI Impact in Engineering: Q3 Report (2026)](https://getdx.com/report/state-of-ai-impact-in-engineering-q3-report/).
+- [CAFE(S): Your Agent Is Only As Good As Its Context](https://queue.acm.org/doi/10.1145/3847288).
+
+This repository is available under the [MIT License](LICENSE).

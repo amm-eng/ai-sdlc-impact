@@ -25,8 +25,8 @@ Use one folder per assessment:
   sources/            # Optional supporting exports
 ```
 
-1. Complete the [starter kit](../ai-sdlc-impact-assessment-starter-kit.md) as `assessment.md`. Define the use case, metrics, groups, windows, owners, collection cadence, guardrails, and decision checkpoint there.
-2. Copy the [blank CSV](observations.csv) into the folder. Keep the [fictional examples](observations-example.csv) separate from real data.
+1. Complete the [starter kit](../ai-sdlc-impact-assessment-starter-kit.md) as `assessment.md`. Define the beneficiary and value hypothesis, use case, metrics, groups, windows, owners, cadence, guardrails, and checkpoint. Start with the [minimum set per area](../../ai-sdlc-impact-framework-overview.md#minimum-metric-set); justify additions taking an area above three measures.
+2. Copy the [blank CSV](observations.csv) into the folder. The [fictional examples](observations-example.csv) illustrate the format, not a complete assessment; keep them separate from real data.
 3. Use existing report links or retain dated exports in `sources/`; see [export naming](sources/README.md).
 
 Keep completed assessments in the team's working location; this repository holds templates. When copying the starter kit outside the repository, replace its relative framework links with published links.
@@ -112,7 +112,7 @@ Its result is **80% favorable** (8/10 valid responses), with **83.3% survey resp
 1. **Collect at the agreed cadence.** Operational events continuously or imports daily; developer pulses typically every 2–4 weeks.
 2. **Record each measurement.** Fill `collected_on`, source, and relevant notes. Record a source extraction date if it differs from collection. Add surveys only for their actual window; show the dated result in later reports without duplicating observations.
 3. **Review weekly.** Check coverage, unfinished work, work-mix changes, and guardrails. Act immediately on serious breaches.
-4. **Decide at the planned checkpoint.** Populate the starter kit's [reporting record](../ai-sdlc-impact-assessment-starter-kit.md#5-reporting-record) from the CSV, including guardrail results, uncertainty, limitations, and the scale/adjust/stop or insufficient-evidence decision. Save the log used for that decision.
+4. **Decide at the planned checkpoint.** Populate the starter kit's [reporting record](../ai-sdlc-impact-assessment-starter-kit.md#5-reporting-record) from the CSV: what improved, who benefited, realization evidence, guardrails, uncertainty, and the decision/next action. Label measured results, estimated benefits, and projections. Save the log used for that decision.
 
 Keep one current row per metric/period/phase/cohort. Recollection or recalculation updates `collected_on`; note the previous date and reason, and retain supporting exports. Clerical corrections keep the original collection date and add a correction date/reason in `notes`.
 
@@ -121,5 +121,9 @@ For assessment-wide results:
 - Calculate percentiles from underlying observations; do not average weekly percentiles.
 - Combine count-based proportions using total numerators/denominators only for compatible, non-overlapping cohorts.
 - Apply the metric's rules for unfinished/failed tasks. Report unfinished work alongside completed-task durations; incomplete follow-up leaves guardrails unknown.
+- Retain failed/total deployment counts and actual customer-impact evidence for incident records, including severity and duration/users where available. Use notes or supporting exports; recovery time alone does not establish customer downtime.
+- Retain spend and accepted-unit components for cost per verified outcome. Record estimates/proxies and their methods in notes. Keep future projections in `assessment.md`, separate from measured observations; they cannot establish observed success.
+
+Claims of reclaimed capacity require supporting evidence of useful allocation or workload relief, including relevant review/rework effort. Use the existing plan, notes, and sources; no additional collector columns are needed.
 
 Use the [framework overview](../../ai-sdlc-impact-framework-overview.md#observation-and-collection-plan) for timing and decisions, and the [metric reference](../../ai-sdlc-metric-reference.md) for definitions.
