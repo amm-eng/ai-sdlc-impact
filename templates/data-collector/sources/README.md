@@ -3,14 +3,16 @@
 <details open>
 <summary><strong>On this page</strong></summary>
 
-- [Export naming](#export-naming)
-- [Evidence links](#evidence-links)
+- [1. Export naming](#export-naming)
+- [2. Evidence links](#evidence-links)
 
 </details>
 
 Optional: retain existing exports needed to reproduce metrics, preserving source values and field names.
 
-## Export naming
+<a id="export-naming"></a>
+
+## 1. Export naming
 
 Name files by source, measurement period, and extraction date:
 
@@ -18,7 +20,9 @@ Name files by source, measurement period, and extraction date:
 tracker_2026-10-19_2026-10-25_exported-2026-10-26.csv
 ```
 
-## Evidence links
+<a id="evidence-links"></a>
+
+## 2. Evidence links
 
 Reference them as `sources/<filename>` in `observations.csv`. Record filters and calculation rules in `assessment.md`. Keep later extractions under new filenames.
 

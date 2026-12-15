@@ -1,15 +1,18 @@
 collected_on,period_start,period_end,phase,cohort,metric,value,unit,sample_count,numerator,survey_respondent_count,survey_invited_count,survey_response_rate,source,notes
 2026-09-14,2026-09-07,2026-09-13,baseline,api-low-risk,lead_time_p50,48,hours,20,,,,,fictional-tracker-export,"Fictional: 20 completed tasks; 3 unfinished, aged 2-8 days"
 2026-09-14,2026-09-07,2026-09-13,baseline,api-low-risk,lead_time_p75,72,hours,20,,,,,fictional-tracker-export,Fictional: same 20 completed tasks as P50
-2026-09-21,2026-09-07,2026-09-13,baseline,api-low-risk,change_failure_rate,5,percent,20,1,,,,fictional-deployment-export,Fictional: 7-day follow-up per change complete as of 2026-09-20
-2026-09-14,2026-09-07,2026-09-13,baseline,api-low-risk,ai_effective_exposure,0,percent,20,0,,,,fictional-task-tags,Fictional: verified zero AI use among eligible tasks
+2026-09-14,2026-09-07,2026-09-13,baseline,api-low-risk,deployment_frequency,20,deployments/service/week,20,,,,,fictional-deployment-export,Fictional: 20 deployments reaching production in the scoped service
+2026-09-21,2026-09-07,2026-09-13,baseline,api-low-risk,change_failure_rate,5,percent,20,1,,,,fictional-deployment-export,Fictional: 1 failed of 20 production deployments; 7-day follow-up complete as of 2026-09-20
+2026-09-14,2026-09-07,2026-09-13,baseline,api-low-risk,ai_effective_exposure,0,percent,23,0,,,,fictional-task-tags,Fictional: verified zero AI use among 23 eligible tasks including 3 unfinished tasks
 2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,lead_time_p50,36,hours,24,,,,,fictional-tracker-export,"Fictional: 24 completed tasks; 4 unfinished, aged 3-9 days"
 2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,lead_time_p75,60,hours,24,,,,,fictional-tracker-export,Fictional: same 24 completed tasks as P50
-2026-10-25,2026-10-19,2026-10-25,intervention,api-low-risk,change_failure_rate,,percent,24,,,,,fictional-deployment-export,Fictional: follow-up incomplete as of 2026-10-25; guardrail unknown
-2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,ai_effective_exposure,75,percent,24,18,,,,fictional-task-tags,Fictional: AI used in 18 of 24 eligible tasks
+2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,deployment_frequency,24,deployments/service/week,24,,,,,fictional-deployment-export,Fictional: 24 deployments reaching production in the scoped service
+2026-10-25,2026-10-19,2026-10-25,intervention,api-low-risk,change_failure_rate,,percent,24,,,,,fictional-deployment-export,Fictional: 24 production deployments; follow-up incomplete as of 2026-10-25; guardrail unknown
+2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,customer_impacting_incidents,1,count,1,,,,,fictional-incident-export,Fictional: 1 SEV2 customer-impacting incident; 20 minutes actual impact; period records complete but deployment follow-up still incomplete
+2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,ai_effective_exposure,75,percent,28,21,,,,fictional-task-tags,Fictional: AI used in 21 of 28 eligible tasks including unfinished work
 2026-10-26,2026-10-12,2026-10-25,intervention,api-low-risk,ease_of_delivery_favorable,80,percent,10,8,10,12,83.3,fictional-survey-export,Fictional: 8 favorable of 10 valid responses; 12 invited; consistent question/scale
 2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,incremental_ai_cost,120,EUR,,,,,,fictional-billing-export,Fictional: incremental tool/model cost for assessment scope
-2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,cost_per_verified_task,5,EUR,24,,,,,fictional-billing-and-acceptance-export,"Fictional: 120 EUR / 24 verified accepted tasks; AI cost only, excludes review/rework labor"
-2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,time_spent_in_code_review_p50,,hours,,,,,,fictional-review-effort-record,Fictional: collection attempted; active review effort unmeasured; elapsed timestamps insufficient
+2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,cost_per_verified_task,5,EUR/task,24,,,,,fictional-billing-and-acceptance-export,Fictional: 120 EUR scoped AI spend / 24 accepted tasks; spend includes unsuccessful attempts; AI-only cost excludes human review/rework effort
+2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk,time_spent_in_code_review_p50,,person-hours/PR,,,,,,fictional-review-effort-record,Fictional: collection attempted; active review effort unmeasured; elapsed timestamps insufficient
 2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk-comparison,lead_time_p50,44,hours,22,,,,,fictional-comparison-tracker-export,"Fictional: Team B, existing workflow, same study window; 2 unfinished tasks aged 3-7 days"
-2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk-comparison,ai_effective_exposure,0,percent,22,0,,,,fictional-comparison-task-tags,"Fictional: comparison group, verified zero AI use; intervention is the study phase"
+2026-10-26,2026-10-19,2026-10-25,intervention,api-low-risk-comparison,ai_effective_exposure,0,percent,24,0,,,,fictional-comparison-task-tags,"Fictional: comparison group, verified zero AI use among 24 eligible tasks including 2 unfinished; intervention is the study phase"
